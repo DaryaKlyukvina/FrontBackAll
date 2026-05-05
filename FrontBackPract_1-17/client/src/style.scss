@@ -1,0 +1,694 @@
+// ===========================
+// Переменные цветов и шрифтов
+// ===========================
+
+// Основные цвета по умолчанию (темная тема)
+$bg-dark: hsl(210, 26%, 1%);
+$bg: hsl(208, 16%, 4%);
+$bg-light: hsl(208, 9%, 9%);
+$text: hsl(208, 46%, 95%);
+$text-muted: hsl(208, 7%, 70%);
+$highlight: hsl(208, 5%, 39%);
+$border: hsl(208, 7%, 28%);
+$border-muted: hsl(208, 10%, 18%);
+$primary: hsl(207, 76%, 70%);
+$secondary: hsl(30, 63%, 64%);
+$danger: hsl(9, 26%, 64%);
+$warning: hsl(52, 19%, 57%);
+$success: hsl(146, 17%, 59%);
+$info: hsl(217, 28%, 65%);
+$font-sans: 'Inter', sans-serif;
+
+// ===========================
+// Светлая тема
+// ===========================
+$light-bg-dark: hsl(208, 11%, 90%);
+$light-bg: hsl(208, 23%, 95%);
+$light-bg-light: hsl(208, 100%, 100%);
+$light-text: hsl(209, 32%, 5%);
+$light-text-muted: hsl(208, 7%, 28%);
+$light-highlight: hsl(208, 100%, 100%);
+$light-border: hsl(206, 11%, 71%);
+$light-border-muted: hsl(208, 15%, 80%);
+$light-primary: hsl(203, 98%, 24%);
+$light-secondary: hsl(36, 100%, 18%);
+$light-danger: hsl(9, 21%, 41%);
+$light-warning: hsl(52, 23%, 34%);
+$light-success: hsl(147, 19%, 36%);
+$light-info: hsl(217, 22%, 41%);
+
+// ===========================
+// Темная тема
+// ===========================
+$dark-bg-dark: hsl(212, 50%, 1%);
+$dark-bg: hsl(209, 32%, 5%);
+$dark-bg-light: hsl(208, 18%, 9%);
+$dark-text: hsl(208, 98%, 95%);
+$dark-text-muted: hsl(208, 14%, 70%);
+$dark-highlight: hsl(208, 10%, 39%);
+$dark-border: hsl(208, 13%, 28%);
+$dark-border-muted: hsl(208, 19%, 18%);
+$dark-primary: hsl(207, 76%, 70%);
+$dark-secondary: hsl(30, 63%, 64%);
+$dark-danger: hsl(9, 26%, 64%);
+$dark-warning: hsl(52, 19%, 57%);
+$dark-success: hsl(146, 17%, 59%);
+$dark-info: hsl(217, 28%, 65%);
+
+// ===========================
+// Миксины
+// ===========================
+
+@mixin text-elements($color) {
+  p, span, li {
+    color: $color;
+  }
+}
+
+@mixin link-style($color, $hover-color) {
+  color: $color;
+  text-decoration: none;
+
+  &:hover {
+    color: $hover-color;
+  }
+}
+
+@mixin button-style($bg-color, $text-color, $hover-color) {
+  background-color: $bg-color;
+  color: $text-color;
+  border: 1px solid $border;
+  border-radius: 5px;
+  padding: 8px 12px;
+  cursor: pointer;
+  font-family: $font-sans;
+  font-weight: 500;
+
+  &:hover {
+    background-color: $hover-color;
+  }
+}
+
+@mixin card-theme($bg-color, $border-color) {
+  .card {
+    background-color: $bg-color;
+    border-color: $border-color;
+  }
+}
+
+@mixin component-theme($bg-color, $text-color, $border-color, $muted-color: null) {
+  background-color: $bg-color;
+  color: $text-color;
+  border-color: $border-color;
+
+  @if $muted-color != null {
+    p { color: $muted-color; }
+  }
+}
+
+// ===========================
+// Основные стили (темная тема по умолчанию)
+// ===========================
+
+html, body {
+  height: 100%;
+}
+
+body {
+  font-family: $font-sans;
+  background-color: $bg;
+  color: $text;
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;
+}
+
+@include text-elements($text);
+
+a {
+  @include link-style($primary, $secondary);
+}
+
+button {
+  @include button-style($primary, $bg, $secondary);
+}
+
+hr {
+  border-color: $border-muted;
+}
+
+.highlight {
+  color: $highlight;
+}
+
+.text-muted {
+  color: $text-muted;
+}
+
+// ===========================
+// Карточки товаров
+// ===========================
+
+.product-cards {
+//  display: flex;
+//  flex-wrap: wrap;
+//  gap: 16px;
+//  padding: 24px;
+// justify-content: flex-start;
+//  align-items: flex-start;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 20px;
+  padding: 24px;
+}
+
+.card {
+  background-color: $bg-light;
+  border: 1px solid $border;
+  border-radius: 15px;
+  padding: 16px;
+  width: 250px;
+  height: fit-content;
+  font-family: $font-sans;
+  flex-direction: column;
+  display: flow-root;
+  
+h2 {
+  margin-bottom: 0px;;
+}
+
+  transition: transform .15s ease, box-shadow .15s ease;
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0,0,0,.15);
+  }
+
+  .card-image {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 15px;
+    margin-bottom: 12px;
+  }
+
+  .card-name {
+    display: inline-flex;
+    font-size: 16px;
+    font-weight: 600;
+    margin: 8px 0;
+  }
+
+  .card-price {
+    font-weight: 700;
+    font-size: 18px;
+    margin-bottom: 6px;
+  }
+
+  .card-category,
+  .card-stock,
+  .card-rating {
+    font-size: 10px;
+    color: $info;
+    margin-bottom: 4px;
+  }
+
+  .card-category {
+    display: inline-flex;
+    margin: 0 8px 0;
+  }
+
+  .card-rating {
+    letter-spacing: 2px;
+  }
+
+  .card-actions {
+    display: inline-flex;
+    margin: 0px 8px 0;
+    gap: 8px;
+    margin-top: auto;
+  }
+  .buy-block {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: auto;
+  }
+
+  .buy-btn {
+    padding: 8px;
+    border-radius: 8px;
+    border: 1px solid $border;
+    display: inline-flex;
+    font-weight: 600;
+    cursor: pointer;
+
+    &:hover {
+      background: $secondary;
+    }
+
+    &:disabled {
+      opacity: .5;
+      cursor: not-allowed;
+    }
+  }
+
+  .edit-btn {
+    margin: 10px 0px 0;
+    border-radius: 8px;
+    border: 1px solid $border;
+    display: inline-flex;
+    cursor: pointer;
+
+    &:hover {
+      background: $secondary;
+    }
+
+    &:disabled {
+      opacity: .5;
+      cursor: not-allowed;
+    }
+  }
+
+  .delete-btn {
+    margin: 10px 0px 0;
+    border-radius: 8px;
+    border: 1px solid $border;
+    display: inline-flex;
+    cursor: pointer;
+
+    &:hover {
+      background: $secondary;
+    }
+
+    &:disabled {
+      opacity: .5;
+      cursor: not-allowed;
+    }
+  }
+
+  /* ========================== */
+
+  .card-info {
+    flex-grow: 1;
+    overflow: hidden;
+    position: relative;
+    font-size: 14px;
+    line-height: 1.4;
+    mask-image: linear-gradient(to bottom, black 70%, transparent);
+    -webkit-mask-image: linear-gradient(to bottom, black 70%, transparent);
+  }
+}
+
+
+  /* ========================== */
+  
+.add-card {
+  width: 250px;
+  height: auto;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:48px;
+  cursor:pointer;
+  opacity:.5;
+
+  &:hover { opacity:1; }
+}
+
+.card-actions {
+  display:flex;
+  gap:8px;
+  margin-top:auto;
+}
+
+.modal.hidden { display:none; }
+
+.modal {
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.6);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+.modal-content {
+  background:#1e1e1e;
+  padding:20px;
+  border-radius:12px;
+  width:300px;
+}
+
+.counter {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+
+  button {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+}
+
+.stars {
+  margin: 6px 0;
+  font-size: 14px;
+  opacity: .9;
+}
+
+// ===========================
+// Светлая тема
+// ===========================
+
+body.light {
+  background-color: $light-bg;
+  color: $light-text;
+
+  @include text-elements($light-text);
+
+  a {
+    @include link-style($light-primary, $light-secondary);
+  }
+
+  button {
+    @include button-style($light-primary, $light-bg, $light-secondary);
+  }
+
+  hr {
+    border-color: $light-border-muted;
+  }
+
+  .highlight {
+    color: $light-highlight;
+  }
+
+  .text-muted {
+    color: $light-text-muted;
+  }
+
+  @include card-theme($light-bg-light, $light-border);
+}
+
+// ===========================
+// Темная тема
+// ===========================
+
+body.dark {
+  background-color: $dark-bg;
+  color: $dark-text;
+
+  @include text-elements($dark-text);
+
+  a {
+    @include link-style($dark-primary, $dark-secondary);
+  }
+
+  button {
+    @include button-style($dark-primary, $dark-bg, $dark-secondary);
+  }
+
+  hr {
+    border-color: $dark-border-muted;
+  }
+
+  .highlight {
+    color: $dark-highlight;
+  }
+
+  .text-muted {
+    color: $dark-text-muted;
+  }
+
+  @include card-theme($dark-bg-light, $dark-border);
+}
+
+// ===========================
+// Футер
+// ===========================
+footer {
+  @include component-theme($bg-dark, $text, $border, $text-muted);
+
+  margin-top: auto;
+  padding: 24px 20px;
+  font-family: $font-sans;
+  text-align: center;
+
+  p { margin: 0; font-size: 14px; }
+}
+
+#root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+// ===========================
+// Шапка
+// ===========================
+header {
+  @include component-theme($bg-dark, $text, $border);
+  border-bottom: 1px solid $border;
+  padding: 20px;
+  font-family: $font-sans;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  //justify-content: flex-end;
+
+
+  .logo {
+    font-size: 24px;
+    font-weight: bold;
+    color: $primary;
+    text-decoration: none;
+  }
+
+  nav a {
+    color: $text;
+    text-decoration: none;
+    margin-left: 20px;
+    padding: 8px 12px;
+    border-radius: 4px;
+    font-weight: 500;
+    text-transform: uppercase;
+    transition: background-color 0.2s, color 0.2s;
+
+    &:hover {
+      background-color: rgba($primary, 0.2);
+      color: $primary;
+    }
+
+    &.active {
+      color: $primary;
+      background-color: rgba($primary, 0.3);
+    }
+  }
+
+  .shapka{
+    float: left;
+  }
+  
+  .logbtn {
+    margin-left: 20px;
+  }
+
+  #theme-switch{
+    margin-left: 20px;
+  }
+}
+
+.search-input {
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-family: $font-sans;
+  border: 1px solid;
+  width: 280px;
+
+  &:focus {
+    outline: none;
+    transform: translateY(-1px);
+  }
+}
+
+
+body.light {
+  header { @include component-theme($light-bg-dark, $light-text, $light-border); }
+  footer { @include component-theme($light-bg-dark, $light-text-muted, $light-border); }
+
+  .search-input {
+    @include component-theme($light-bg-light, $light-text, $light-border);
+
+    &::placeholder {
+      color: $light-text-muted;
+    }
+
+    &:focus {
+      border-color: $light-primary;
+    }
+  }
+}
+
+body.dark {
+  header { @include component-theme($dark-bg-dark, $dark-text, $dark-border); }
+  footer { @include component-theme($dark-bg-dark, $dark-text-muted, $dark-border); }
+
+  .search-input {
+    @include component-theme($dark-bg-light, $dark-text, $dark-border);
+
+    &::placeholder {
+      color: $dark-text-muted;
+    }
+
+    &:focus {
+      border-color: $dark-primary;
+    }
+  }
+}
+
+body.light {
+  .modal-content {
+    @include component-theme($light-bg-light, $light-text, $light-border);
+  }
+}
+
+body.dark {
+  .modal-content {
+    @include component-theme($dark-bg-light, $dark-text, $dark-border);
+  }
+}
+
+/* =========================
+   MODAL (theme-aware)
+========================= */
+
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  backdrop-filter: blur(3px);
+}
+
+/* окно */
+.modal-content {
+  width: 420px;
+  max-width: 95%;
+  padding: 26px;
+  border-radius: 14px;
+  border: 1px solid;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  font-family: $font-sans;
+  transition: 0.25s;
+}
+
+/* =========================
+   FORM LAYOUT
+========================= */
+
+#product-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* =========================
+   INPUTS
+========================= */
+
+#product-form input,
+#product-form textarea {
+  padding: 10px 14px;
+  border-radius: 8px;
+  border: 1px solid;
+  font-family: $font-sans;
+  font-size: 14px;
+  transition: 0.2s;
+  outline: none;
+}
+
+#product-form input:focus,
+#product-form textarea:focus {
+  border-color: $primary;
+  box-shadow: 0 0 0 2px rgba($primary, 0.25);
+}
+
+/* =========================
+   BUTTONS (через твой миксин)
+========================= */
+
+#product-form button[type="submit"] {
+  @include button-style($primary, $bg-dark, $secondary);
+}
+
+#product-form button[type="button"] {
+  @include button-style(transparent, $text-muted, $highlight);
+}
+
+
+/* =====================================================
+   LIGHT THEME
+===================================================== */
+
+body.light {
+
+  .modal-content {
+    @include component-theme(
+      $light-bg-light,
+      $light-text,
+      $light-border
+    );
+  }
+
+  #product-form input,
+  #product-form textarea {
+    @include component-theme(
+      $light-bg,
+      $light-text,
+      $light-border-muted
+    );
+  }
+}
+
+
+/* =====================================================
+   DARK THEME
+===================================================== */
+
+body.dark {
+
+  .modal-content {
+    @include component-theme(
+      $dark-bg-light,
+      $dark-text,
+      $dark-border
+    );
+  }
+
+  #product-form input,
+  #product-form textarea {
+    @include component-theme(
+      $dark-bg,
+      $dark-text,
+      $dark-border-muted
+    );
+  }
+
+  #product-form input::placeholder,
+  #product-form textarea::placeholder {
+    color: $dark-text-muted;
+  }
+}
